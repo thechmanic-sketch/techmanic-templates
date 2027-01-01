@@ -21,7 +21,10 @@ for (const i of INDUSTRIES) {
   }
 }
 if (fs.existsSync('library/inspiration.js')) {
-  const D = new Function(fs.readFileSync('library/inspiration.js', 'utf8') + ';return DESIGNS')();
+  const { D, G, M } = new Function(fs.readFileSync('library/inspiration.js', 'utf8') + ';return {D: DESIGNS, G: GROUPS, M: MORE}')();
+  const cats = Object.values(G).flat();
+  for (const c of cats) assert(D.filter(d => d[1] === c).length >= 20, c + ' has fewer than 20 designs');
+  for (const c of [...D.map(d => d[1]), ...Object.keys(M)]) assert(cats.includes(c), c + ' is missing from GROUPS');
   assert.equal(new Set(D.map(d => d[0] + d[1])).size, D.length, 'duplicate inspiration rows');
   for (const d of D) assert(fs.existsSync(`library/inspiration/${d[0]}.webp`) && /^https?:/.test(d[4]), 'inspiration ' + d[0]);
 }

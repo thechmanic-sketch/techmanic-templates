@@ -2,28 +2,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="library/library.css"></head><body>
 <header><nav class="pages" aria-label="Pages"><a href="index.html">Techmanic templates</a><a href="inspiration.html" aria-current="page">Inspiration</a></nav>
-<h1>Inspiration</h1><p id="sum"></p><div class="tabs" id="ind" aria-label="Industries"></div><h2>Academics</h2><div class="tabs" id="aca" aria-label="Academics"></div></header>
-<main><div class="bar"><h2 id="ttl"></h2><label class="check"><input type="checkbox" id="free"> Free only</label><button id="copy">Copy my picks</button></div><textarea id="out" readonly hidden aria-label="My picks"></textarea><div id="grid"></div></main>
-<footer><p>These designs belong to their makers. Free and bought templates can be used under their own licence. Treat the rest as reference: borrow the page order and ideas, then use your own layout, pictures and words. Prices are in US dollars and were read on 1 January 2027. Picks are saved only in this browser.</p></footer>
+<h1>Inspiration</h1><p id="sum"></p><label class="find" for="q">Find an industry or design<input type="search" id="q" placeholder="Try plants, funeral or taxi" autocomplete="off"></label><div class="tabs" id="grp" role="group" aria-label="Groups"></div><div class="tabs sub" id="ind" role="group" aria-label="Industries"></div></header>
+<main><div class="bar"><h2 id="ttl"></h2><label class="check"><input type="checkbox" id="free"> Free only</label><button id="copy">Copy my picks</button></div><textarea id="out" readonly hidden aria-label="My picks"></textarea><div id="grid"></div><section id="more" hidden><h2>Sites with more ideas</h2><ol></ol></section></main>
+<footer><p>These designs belong to their makers. Free and bought templates can be used under their own licence. Treat the rest as reference: borrow the page order and ideas, then use your own layout, pictures and words. Prices are in US dollars and were read on 1 January 2027 and can change. Picks are saved only in this browser.</p></footer>
 <script src="library/inspiration.js"></script>
 <script>{
-const $=i=>document.getElementById(i),D=DESIGNS,C=[...new Set(D.map(d=>d[1]))],slug=c=>c.toLowerCase().replace(/[^a-z]+/g,'-');
-const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),SITES='Top 20 school inspiration sites';
-const aca=C.filter(c=>ACADEMICS.includes(c)),ind=C.filter(c=>!ACADEMICS.includes(c)),views=[...ind,'My picks',...aca,SITES];
+const $=i=>document.getElementById(i),D=DESIGNS,slug=c=>c.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]+/g,'-');
+const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),G=Object.keys(GROUPS),C=G.flatMap(g=>GROUPS[g]),MINE='My picks',N={};
+for(const d of D)N[d[1]]=(N[d[1]]||0)+1;
 let P=new Set;try{P=new Set(JSON.parse(localStorage.getItem('picks')||'[]'))}catch{}
 let cur=C[0];
-const tab=c=>`<button data-c="${e(c)}" aria-pressed="${c===cur}">${e(c)}${c===SITES?'':' '+(c==='My picks'?P.size:D.filter(d=>d[1]===c).length)}</button>`;
+const tab=(c,n,on)=>`<button data-c="${e(c)}" aria-pressed="${on}">${e(c)}${n==null?'':' '+n}</button>`;
 const draw=()=>{
- const mine=cur==='My picks',L=D.filter(d=>(mine?P.has(d[0]):d[1]===cur)&&(!$('free').checked||d[3]===0));
- $('ind').innerHTML=[...ind,'My picks'].map(tab).join('');$('aca').innerHTML=[...aca,SITES].map(tab).join('');
- if(cur===SITES){$('ttl').textContent=SITES;$('grid').innerHTML='<ol>'+SCHOOL_SITES.map(([n,u,t])=>`<li><a href="${e(u)}" target="_blank" rel="noopener">${e(n)}</a><p>${e(t)}</p></li>`).join('')+'</ol>';return}
- $('ttl').textContent=cur+': '+L.length+(L.length===1?' design':' designs');
- $('grid').innerHTML=L.map(d=>`<article><a href="${e(d[4])}" target="_blank" rel="noopener"><img src="library/inspiration/${e(d[0])}.webp" loading="lazy" alt="${e(d[2])} website" width="560" height="420"></a><h3>${e(d[2])}</h3><p>${d[3]==null?'Real website':(d[3]?'$'+d[3]:'Free')+', '+e(d[6])}${mine?', '+e(d[1]):''}</p><div><a class="go" href="${e(d[4])}" target="_blank" rel="noopener">${d[3]==null?'Open site':'Live demo'}</a>${d[5]?`<a class="more" href="${e(d[5])}" target="_blank" rel="noopener">Details</a>`:''}<button data-p="${e(d[0])}" aria-pressed="${P.has(d[0])}">${P.has(d[0])?'Picked':'Pick'}</button></div></article>`).join('')||'<p>'+(mine?'Nothing picked yet. Press Pick on any design.':'No free designs here.')+'</p>';
+ const q=$('q').value.trim().toLowerCase(),mine=cur===MINE,g=G.find(g=>GROUPS[g].includes(cur)),f=$('free').checked;
+ const hit=q?C.filter(c=>c.toLowerCase().includes(q)):[];
+ let L=D.filter(d=>(q?hit.includes(d[1])||d[2].toLowerCase().includes(q):mine?P.has(d[0]):d[1]===cur)&&(!f||d[3]===0));
+ const total=L.length;if(q)L=L.slice(0,90);
+ $('grp').innerHTML=G.map(x=>tab(x,null,!q&&x===g)).join('')+tab(MINE,P.size,!q&&mine);
+ $('ind').innerHTML=(q?hit:mine?[]:GROUPS[g]).map(c=>tab(c,N[c],!q&&c===cur)).join('');
+ $('ttl').textContent=(q?'Results for “'+$('q').value.trim()+'”':cur)+': '+total+(total===1?' design':' designs')+(L.length<total?', first '+L.length+' shown':'');
+ $('grid').innerHTML=L.map(d=>`<article><a href="${e(d[4])}" target="_blank" rel="noopener"><img src="library/inspiration/${e(d[0])}.webp" loading="lazy" alt="${e(d[2])} website" width="560" height="420"></a><h3>${e(d[2])}</h3><p>${d[3]==null?'Real website':(d[3]?'$'+d[3]:'Free')+', '+e(d[6])}${mine||q?', '+e(d[1]):''}</p><div><a class="go" href="${e(d[4])}" target="_blank" rel="noopener">${d[3]==null?'Open site':'Live demo'}</a>${d[5]?`<a class="more" href="${e(d[5])}" target="_blank" rel="noopener">Details</a>`:''}<button data-p="${e(d[0])}" aria-pressed="${P.has(d[0])}">${P.has(d[0])?'Picked':'Pick'}</button></div></article>`).join('')||'<p>'+(q?'Nothing found. Try a shorter word.':mine?'Nothing picked yet. Press Pick on any design.':'No free designs here.')+'</p>';
+ const M=!q&&MORE[cur];$('more').hidden=!M;if(M)$('more').lastElementChild.innerHTML=M.map(([n,u,t])=>`<li><a href="${e(u)}" target="_blank" rel="noopener">${e(n)}</a><p>${e(t)}</p></li>`).join('');
 };
-$('sum').textContent=D.length+' designs by others, for ideas. Open a demo, then pick the ones you like.';
-document.querySelector('header').onclick=x=>{const b=x.target.closest('[data-c]');if(b)location.hash=slug(b.dataset.c)};
+$('sum').textContent=D.length.toLocaleString('en-ZA')+' designs by others across '+C.length+' industries. Open a demo, then pick the ones you like.';
+document.querySelector('header').onclick=x=>{const b=x.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;$('q').value='';const h='#'+slug(GROUPS[c]?GROUPS[c][0]:c);if(location.hash===h)draw();else location.hash=h};
 $('grid').onclick=x=>{const b=x.target.closest('[data-p]');if(!b)return;const i=b.dataset.p;P.has(i)?P.delete(i):P.add(i);try{localStorage.setItem('picks',JSON.stringify([...P]))}catch{}draw();$('grid').querySelector(`[data-p="${i}"]`)?.focus()};
-$('free').onchange=draw;
+$('free').onchange=draw;$('q').oninput=draw;
 $('copy').onclick=async()=>{const t=C.map(c=>[c,D.filter(d=>d[1]===c&&P.has(d[0]))]).filter(x=>x[1].length).map(([c,l])=>c+'\n'+l.map(d=>'- '+d[2]+': '+d[4]).join('\n')).join('\n\n')||'No picks yet.';$('out').value=t;$('out').hidden=false;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('out').select()}setTimeout(()=>$('copy').textContent='Copy my picks',2500)};
-const route=()=>{cur=views.find(c=>slug(c)===location.hash.slice(1))||C[0];draw()};addEventListener('hashchange',route);route();
+const route=()=>{cur=[...C,MINE].find(c=>slug(c)===location.hash.slice(1))||C[0];draw()};addEventListener('hashchange',route);route();
 }</script></body></html>

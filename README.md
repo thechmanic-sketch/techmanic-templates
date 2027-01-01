@@ -1,6 +1,6 @@
 # Techmanic templates
 
-120 website templates of our own (20 industries and school types, 6 styles each), plus a page of inspiration.
+120 website templates of our own (20 industries and school types, 6 styles each), plus a page of about 2,500 designs by others for ideas, in 86 industries.
 
 - **Techmanic templates:** `index.html`
 - **Inspiration:** `inspiration.html`
@@ -22,7 +22,7 @@ Add `?name=Their Business` to any demo link, or type it on the templates page.
 ## Add more
 - **An industry:** add an entry to `content.mjs` and eight photos in `img/<id>/`, then run `node build.mjs`.
 - **A style:** add it to `STYLES`, `FONTS` and `LAYOUT` in `build.mjs`, add `assets/<style>.css`, and add one more headline to each `h`.
-- **Inspiration:** add a line to `library/inspiration.js` and a picture in `library/inspiration/`.
+- **Inspiration:** add a line to `DESIGNS` in `library/inspiration.js` and a picture (560 x 420 webp) in `library/inspiration/`. New industries also go in `GROUPS`.
 - Previews on the templates page are in `library/thumbs/`.
 
 Run `node test.mjs` after any change.
