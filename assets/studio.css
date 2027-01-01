@@ -1,0 +1,17 @@
+/* Studio: fixed side panel, content scrolls past like a portfolio. */
+.studio{display:grid;grid-template-columns:clamp(230px,21vw,320px) 1fr;background:#fff}
+.studio h1,.studio h2,.studio .logo{font-weight:600;letter-spacing:-.02em}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:28px;padding:30px 26px;background:var(--m);color:var(--on-m)}
+.side .logo{font-size:30px;margin:0}.side nav{flex-direction:column;gap:0;margin:auto 0;font-size:20px}.side p{font-size:15px}
+.studio main section{padding-inline:clamp(20px,4.5vw,76px)}
+.studio .hero{padding:0!important}.studio .hero img{height:min(64vh,640px)}
+.studio h1{font-size:clamp(40px,5.8vw,92px);line-height:1;padding:clamp(28px,4vw,56px) clamp(20px,4.5vw,76px) 0;max-width:15ch}
+.studio .hero p{font-size:21px;max-width:46ch;padding:20px clamp(20px,4.5vw,76px) 0;margin-left:auto}
+.studio .services .list{grid-template-columns:1fr 1fr;gap:38px 48px}.studio .services h3{font:600 27px/1.15 var(--fh);color:var(--mt)}.studio .services p{margin-top:8px}
+.studio .gallery{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:14px;padding-inline:0!important}.studio .gallery img{height:clamp(240px,34vw,460px);width:auto;max-width:none;aspect-ratio:auto;flex:none;scroll-snap-align:start}
+.studio .gallery img:nth-child(even){height:clamp(190px,26vw,350px);align-self:end}
+.studio .feature{background:var(--t);margin-top:clamp(56px,8vw,110px)}
+.studio .why ul{grid-template-columns:repeat(3,1fr);gap:36px}
+.studio .reviews{background:var(--a);color:var(--on-a)}.studio blockquote p{font:600 25px/1.25 var(--fh)}
+.studio .contact{background:var(--t)}.studio .foot{grid-column:1/-1}
+@media(max-width:860px){.studio{display:block}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:16px 20px}.side .logo{font-size:23px}.side p{display:none}.side nav{order:3;flex-direction:row;flex-wrap:wrap;gap:0 18px;font-size:16px;margin:0;width:100%}.side .btn{min-height:44px;padding:6px 16px;font-size:15px}.studio .hero img{height:60vw}.studio .services .list,.studio .why ul{grid-template-columns:1fr;gap:26px}}

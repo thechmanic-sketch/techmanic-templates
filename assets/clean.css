@@ -1,0 +1,18 @@
+/* Clean: white space, straight photos, everything easy to scan. */
+.clean{--r:8px}
+.clean h1,.clean h2{font-weight:700;letter-spacing:-.025em}
+.clean .top{border-bottom:1px solid #0001}.clean .btn{background:var(--m);color:var(--on-m)}.clean .btn.alt{background:none;color:var(--mt)}
+.clean .hero{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(32px,4vw,56px)}
+.clean h1{font-size:clamp(38px,5vw,68px)}.clean .hero p{font-size:20px;margin-top:20px;max-width:42ch}
+.clean .hero>img{aspect-ratio:5/4;border-radius:var(--r)}
+.clean .why{background:var(--t);padding-block:48px}.clean .why .head{display:none}
+.clean .why ul{grid-template-columns:repeat(3,1fr);gap:40px}
+.clean .services .list{grid-template-columns:repeat(3,1fr);gap:44px 28px}
+.clean .services img{aspect-ratio:3/2;height:auto;border-radius:var(--r);margin-bottom:16px}
+.clean .feature{background:var(--m);color:var(--on-m)}
+.clean .calc input{accent-color:var(--a)}
+.clean .reviews blockquote{border-top:4px solid var(--m);padding-top:18px}.clean blockquote p{font-size:21px;line-height:1.4}
+.clean .faq{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;padding-top:0}
+.clean .contact{background:var(--t)}
+@media(max-width:860px){.clean .hero,.clean .faq{grid-template-columns:1fr}.clean .why ul{grid-template-columns:1fr;gap:22px}.clean .services .list{grid-template-columns:1fr 1fr;gap:30px 16px}.clean .faq{gap:0}}
+@media(max-width:520px){.clean .services .list{grid-template-columns:1fr}}

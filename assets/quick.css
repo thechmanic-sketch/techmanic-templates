@@ -1,0 +1,15 @@
+/* Quick: the quote form is the hero. Dense, practical, fast to use. */
+.quick{--r:4px;background:#fff}
+.quick h1,.quick h2,.quick h3,.quick .logo{font-weight:700}
+.quick .top{background:var(--d);color:#fff}
+.quick .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:0 clamp(24px,4vw,64px);background:linear-gradient(var(--a) 0 62%,#fff 62%);color:var(--on-a);padding-block:clamp(28px,4vw,56px) 40px;align-items:start}
+.quick h1{font-size:clamp(40px,5.6vw,84px);line-height:1}.quick.soft h1,.quick.formal h1{font-size:clamp(34px,4.4vw,62px);line-height:1.08}
+.quick .hero p{font-size:20px;margin:16px 0 28px;max-width:46ch}.quick .hero img{aspect-ratio:16/9;height:auto;border-radius:var(--r)}
+.quick .form{box-shadow:0 18px 50px #0003;border-top:10px solid var(--m)}.quick .form .btn{background:var(--m);color:var(--on-m);min-height:58px}
+.quick .services{padding-top:40px}.quick .services .list{grid-template-columns:1fr 1fr;gap:0 48px}
+.quick .services article{padding:20px 0 20px 20px;border-left:6px solid var(--a);margin-bottom:14px}.quick .services h3{font:700 26px/1.15 var(--fh)}
+.quick .feature{background:var(--d);color:#fff}.quick .calc input{accent-color:var(--a)}
+.quick .why{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(28px,5vw,70px)}.quick .why>img{order:2;border-radius:var(--r);max-height:520px}
+.quick .pair{display:grid;grid-template-columns:1.3fr 1fr;background:var(--t)}.quick .reviews .list{grid-template-columns:1fr}.quick blockquote{background:#fff;padding:22px}.quick blockquote p{font-size:20px;font-weight:600}
+.quick .contact{grid-template-columns:1fr;background:var(--m);color:var(--on-m)}.quick .contact>div{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+@media(max-width:860px){.quick .hero{grid-template-columns:1fr;gap:24px;background:var(--a)}.quick .hero img{display:none}.quick .hero p{margin-bottom:0}.quick .services .list,.quick .why,.quick .pair,.quick .contact>div{grid-template-columns:1fr}.quick .pair .reviews{padding-top:0}}

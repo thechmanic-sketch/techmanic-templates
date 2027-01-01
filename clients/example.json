@@ -1,0 +1,11 @@
+{
+  "template": "plumbing-bold",
+  "biz": "Example Plumbers",
+  "wa": "27000000000",
+  "phone": "000 000 0000",
+  "email": "hello@example.co.za",
+  "address": "12 Example Road, Durban",
+  "areas": ["Durban", "Pinetown"],
+  "m": "#0b4fb3",
+  "a": "#ffc62e"
+}

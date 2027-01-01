@@ -1,0 +1,21 @@
+/* Premium: dark ground, full-screen photo, slow rhythm. */
+.premium{background:var(--d);color:#fff}
+.premium h1,.premium h2{font-weight:400}.premium.formal h1,.premium.formal h2{font-weight:600}
+.premium .top{position:absolute;inset:0 0 auto;background:none;color:#fff;padding-block:24px}.premium .top>.btn{display:none}
+.premium .hero{position:relative;min-height:100vh;min-height:100svh;padding:0;display:grid;align-items:end}
+.premium .hero>img{position:absolute;inset:0}
+.premium .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0007,#0002 35%,#0003 50%,var(--d))}
+.premium .hero>div{position:relative;z-index:1;padding:140px var(--gut) 64px;display:flex;flex-wrap:wrap;gap:28px;align-items:end;justify-content:space-between}
+.premium h1{font-size:clamp(42px,6.6vw,104px);max-width:13ch;line-height:1.02}
+.premium .lead p{font:400 clamp(25px,3.2vw,42px)/1.35 var(--fh);max-width:26ch;margin-inline:auto;text-align:center}
+.premium .services .list{grid-template-columns:repeat(6,1fr);gap:56px 28px}
+.premium .services article{grid-column:span 2}
+.premium .services img{aspect-ratio:3/4;height:auto;margin-bottom:18px}
+.premium .services h3,.premium .why h3{font:400 26px/1.2 var(--fh)}.premium .services p,.premium .why p{opacity:.85;margin-top:6px}
+.premium .why{display:grid;grid-template-columns:1.1fr 1fr;padding:0;background:var(--m);color:var(--on-m);align-items:stretch}.premium .why>div{padding:clamp(56px,8vw,120px) var(--gut)}.premium .why ul{gap:34px}
+.premium .gallery{grid-template-columns:2fr 1fr 1fr;gap:28px}.premium .gallery img{aspect-ratio:auto;height:clamp(220px,34vw,520px)}
+.premium .reviews{text-align:center}.premium .reviews .head{margin-inline:auto}.premium blockquote p{font:400 27px/1.35 var(--fh)}
+.premium .calc input{accent-color:var(--a)}
+.premium .foot{border-top:1px solid #fff3}
+@media(max-width:860px){.premium .services article{grid-column:span 3}.premium .why{grid-template-columns:1fr}.premium .why>img{height:70vw}.premium .gallery{gap:10px}}
+@media(max-width:560px){.premium .services article{grid-column:span 6}.premium .services img{aspect-ratio:4/3}}

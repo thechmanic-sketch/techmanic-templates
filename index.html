@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en-ZA"><head><meta charset="utf-8"><title>Techmanic templates</title><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="library/library.css"></head><body class="own">
+<header><nav class="pages" aria-label="Pages"><a href="index.html" aria-current="page">Techmanic templates</a><a href="inspiration.html">Inspiration</a></nav>
+<h1>Techmanic templates</h1><p id="sum"></p><div class="tabs" id="ind" aria-label="Industries"></div><h2>Academics</h2><div class="tabs" id="aca" aria-label="Academics"></div></header>
+<main><div class="bar"><h2 id="ttl"></h2><label for="who">Show a prospect’s business name<input type="text" id="who" maxlength="60" placeholder="Their business name" autocomplete="off"></label></div><div id="grid"></div></main>
+<footer><p>Names, prices and reviews on the demos are examples. Type a business name above and each demo opens with that name on it. Copy link gives you the same demo to send on WhatsApp.</p></footer>
+<script type="module">
+import { INDUSTRIES } from './content.mjs';
+const STYLES = { bold: 'Giant type and strong colour', clean: 'Bright, simple and easy to scan', premium: 'Dark, full-screen photos', friendly: 'Soft shapes and warm colour', quick: 'Quote form first', studio: 'Side panel and big photos' };
+const $ = i => document.getElementById(i), e = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+let cur = INDUSTRIES[0];
+const link = id => { const u = new URL(`templates/${id}/`, location.href); u.hash = ''; if ($('who').value.trim()) u.searchParams.set('name', $('who').value.trim()); return u.href; };
+const draw = () => {
+  for (const [box, sec] of [['ind', undefined], ['aca', 'Academics']]) $(box).innerHTML = INDUSTRIES.filter(x => x.section === sec).map(x => `<button data-i="${x.id}" aria-pressed="${x === cur}">${e(x.label)}</button>`).join('');
+  $('ttl').textContent = cur.label;
+  $('grid').innerHTML = Object.entries(STYLES).map(([s, d]) => { const id = cur.id + '-' + s, n = cur.family + ' ' + s[0].toUpperCase() + s.slice(1); return `<article><a data-d="${id}" href="${e(link(id))}" target="_blank" rel="noopener"><img src="library/thumbs/${id}.webp" alt="${e(n)} website" width="560" height="373"></a><h3>${e(n)}</h3><p>${d}</p><div><a class="go" data-d="${id}" href="${e(link(id))}" target="_blank" rel="noopener">Live demo</a><button data-c="${id}">Copy link</button></div></article>`; }).join('');
+};
+$('sum').textContent = `${INDUSTRIES.length * 6} of our own designs: 6 styles for each of ${INDUSTRIES.length} industries and school types.`;
+document.querySelector('header').onclick = x => { const b = x.target.closest('[data-i]'); if (b) location.hash = b.dataset.i; };
+$('who').oninput = () => document.querySelectorAll('[data-d]').forEach(a => a.href = link(a.dataset.d));
+$('grid').onclick = async x => { const b = x.target.closest('[data-c]'); if (!b) return; try { await navigator.clipboard.writeText(link(b.dataset.c)); b.textContent = 'Copied'; } catch { prompt('Copy this link', link(b.dataset.c)); } setTimeout(() => b.textContent = 'Copy link', 2000); };
+const route = () => { cur = INDUSTRIES.find(x => x.id === location.hash.slice(1)) || INDUSTRIES[0]; draw(); };
+addEventListener('hashchange', route); route();
+</script></body></html>

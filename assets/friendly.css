@@ -1,0 +1,24 @@
+/* Friendly: tinted page, arched photos, soft solid tiles. */
+.friendly{--r:22px;background:var(--t)}
+.friendly h1,.friendly h2,.friendly h3,.friendly .logo{font-weight:700}.friendly h1,.friendly h2{color:var(--mt);line-height:1.1}
+.friendly .btn{border-radius:99px;padding-inline:28px;background:var(--m);color:var(--on-m)}.friendly .btn.alt{background:none;color:var(--mt)}
+.friendly .top{background:var(--t)}
+.friendly .hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;padding-block:20px 0}
+.friendly .hero>div:first-child{align-self:center;padding-block:40px}.friendly .hero p{font-size:21px;margin-top:18px;max-width:38ch}
+.arch{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:end}
+.arch img{border-radius:999px 999px 0 0;height:clamp(300px,42vw,600px)}.arch img+img{height:clamp(200px,28vw,400px)}
+.friendly .services{background:var(--m);color:var(--on-m)}.friendly .services h2{color:inherit}
+.friendly .services .list{grid-template-columns:repeat(3,1fr);gap:16px}
+.friendly .services article{background:#fff;color:var(--d);border-radius:var(--r);padding:28px}
+.friendly .services article:nth-child(1),.friendly .services article:nth-child(5){background:var(--a);color:var(--on-a)}
+.friendly .services h3{font:700 24px/1.2 var(--fh)}.friendly .services p{margin-top:8px}
+.friendly .steps li{background:#fff;border-radius:var(--r);padding:26px}.friendly .steps li::before{color:var(--mt);font-weight:700}
+.friendly .prices>div{border-bottom-style:dashed}
+.friendly .tabs button{border-radius:99px}.friendly .calc label{background:#fff}
+.friendly .why{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,6vw,90px);align-items:center;background:#fff}
+.friendly .why>img{aspect-ratio:1;border-radius:50%;height:auto}
+.friendly .reviews blockquote{background:#fff;border-radius:var(--r) var(--r) var(--r) 0;padding:26px}.friendly blockquote p{font-size:20px;font-weight:600}
+.friendly .faq details{background:#fff;border:0;border-radius:var(--r);padding:6px 24px;margin-bottom:10px}
+.friendly .contact{background:var(--a);color:var(--on-a)}.friendly .contact h2{color:inherit}
+@media(max-width:860px){.friendly .hero,.friendly .why{grid-template-columns:1fr}.friendly .hero>div:first-child{padding-block:20px 0}.friendly .services .list{grid-template-columns:1fr 1fr}.friendly .why>img{max-width:340px}}
+@media(max-width:520px){.friendly .services .list{grid-template-columns:1fr}}

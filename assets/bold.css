@@ -1,0 +1,26 @@
+/* Bold: one loud colour, giant type, service names as big rows. */
+.bold .top{background:var(--m);color:var(--on-m)}
+.bold .logo,.bold h1,.bold h2{font-weight:400}
+.bold .hero{background:var(--m);color:var(--on-m);display:grid;grid-template-columns:7fr 5fr;padding:0;min-height:min(86vh,820px)}
+.bold .hero>img{grid-column:2;grid-row:1;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.bold .hero>div{grid-column:1;grid-row:1;align-self:center;padding:50px 0 50px var(--gut)}
+.bold h1{font-size:clamp(50px,8.4vw,132px);line-height:1}
+.bold.soft h1,.bold.formal h1{font-size:clamp(42px,6.2vw,96px)}
+.bold .hero p{font-size:20px;max-width:44ch;margin-top:22px}
+.bold h2{font-size:clamp(38px,5.6vw,80px)}
+.bold.soft h2,.bold.formal h2{font-size:clamp(32px,4.2vw,58px)}
+.bold .services .list{gap:0}
+.bold .services article{border-top:3px solid var(--d)}.bold .services article:last-child{border-bottom:3px solid var(--d)}
+.bold .services article>div{display:grid;grid-template-columns:1.3fr 1fr;gap:8px 40px;align-items:center;padding:20px 0}
+.bold .services h3{font:400 clamp(26px,3.4vw,46px)/1.1 var(--fh)}
+.bold .services article:hover{background:var(--a);color:var(--on-a)}
+.bold .gallery{padding-inline:0;gap:0}
+.bold .feature{background:var(--a);color:var(--on-a)}
+.bold .feature .tabs button[aria-selected=true]{background:var(--d);color:#fff;border-color:var(--d)}
+.bold .calc output{background:var(--d);color:#fff}
+.bold .steps li::before{font-size:84px}
+.bold .why{display:grid;grid-template-columns:1fr 1fr;padding:0}.bold .why>div{padding:clamp(56px,7vw,100px) var(--gut)}
+.bold .why h3{font-size:24px}
+.bold .reviews{background:var(--t)}.bold blockquote p{font:400 28px/1.2 var(--fh)}
+.bold .contact{background:var(--m);color:var(--on-m)}
+@media(max-width:860px){.bold .hero{grid-template-columns:1fr;min-height:0}.bold .hero>img{grid-column:1;grid-row:2;clip-path:polygon(0 12%,100% 0,100% 100%,0 100%);height:58vw}.bold .hero>div{padding:44px var(--gut) 30px}.bold .services article>div,.bold .why{grid-template-columns:1fr}.bold .why>img{height:60vw}.bold .gallery img{aspect-ratio:3/4}}

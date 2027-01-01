@@ -1,0 +1,4 @@
+out/
+clients/*
+!clients/example.json
+node_modules/
